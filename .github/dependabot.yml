@@ -1,0 +1,20 @@
+# Checks once a month whether the GitHub Actions used in .github/workflows have a newer version,
+# and opens ONE pull request with all the updates together. Nothing changes until you press Merge.
+# Run it right now: GitHub, Insights tab, Dependency graph, Dependabot, "Last checked ... Check for updates".
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

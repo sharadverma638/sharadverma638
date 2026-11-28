@@ -6,14 +6,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img src="banner-light-icons.svg" alt="Sharad Verma banner">
+  <img src="assets/banner-dark.svg" alt="Sharad Verma, DevOps and Cloud Engineer">
 </picture> 
 
 
 <!-- MOVING LINES (TYPING SVG) -->
 <div align="center">
 <picture>
-  <source media="" srcset="https://readme-typing-svg.demolab.com?font=Nova+Round&size=21&duration=4000&pause=500&color=58A4FE&center=true&vCenter=true&width=600&height=65&lines=Building+systems+that+think%2C+heal%2C+and+scale.;Designing+workflows+that+learn%2C+adapt%2C+and+execute.;Shipping+pipelines+that+defend%2C+detect%2C+and+deliver.">
+  <source srcset="https://readme-typing-svg.demolab.com?font=Nova+Round&size=21&duration=4000&pause=500&color=58A4FE&center=true&vCenter=true&width=600&height=65&lines=Building+systems+that+think%2C+heal%2C+and+scale.;Designing+workflows+that+learn%2C+adapt%2C+and+execute.;Shipping+pipelines+that+defend%2C+detect%2C+and+deliver.">
   <img src="https://readme-typing-svg.demolab.com?font=Nova+Round&size=21&duration=4000&pause=500&color=58A4FE&center=true&vCenter=true&width=600&height=65&lines=Building+systems+that+think%2C+heal%2C+and+scale.;Designing+workflows+that+learn%2C+adapt%2C+and+execute.;Shipping+pipelines+that+defend%2C+detect%2C+and+deliver." alt="Typing SVG" />
 </picture>
 </div>
@@ -61,7 +61,7 @@ Focused on understanding, experimenting, and solving real-world problems - not j
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/skills-light.svg">
-  <img src="banner-light-icons.svg" alt="Sharad Verma banner">
+  <img src="assets/skills-dark.svg" alt="Skills: AWS, Azure, Terraform, Docker, Kubernetes, Argo CD, CI/CD, GitHub Actions, Jenkins, GitOps, Git, GitHub, Python, Go, Bash, YAML, Linux, Prometheus, Grafana, SQL and more">
 </picture> 
 
 ---
@@ -102,32 +102,32 @@ A 3-tier Hospital Management System (React, Node.js/Express, MongoDB) containeri
 <td align="center">
 <b>GitHub Stats</b><br><br>
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/stats-dark.svg">
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/stats-light.svg">
-<img src="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/stats-light.svg" width="300" />
+<source media="(prefers-color-scheme: dark)" srcset="assets/stats/stats-dark.svg">
+<source media="(prefers-color-scheme: light)" srcset="assets/stats/stats-light.svg">
+<img src="assets/stats/stats-light.svg" width="300" />
 </picture>
 </td>
 <td align="center">
 <b>Most Used Languages</b><br><br>
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/langs-dark.svg">
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/langs-light.svg">
-<img src="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/langs-light.svg" width="300" />
+<source media="(prefers-color-scheme: dark)" srcset="assets/stats/langs-dark.svg">
+<source media="(prefers-color-scheme: light)" srcset="assets/stats/langs-light.svg">
+<img src="assets/stats/langs-light.svg" width="300" />
 </picture>
 </td>
 <td align="center">
 <b>Streak</b><br><br>
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/streak-dark.svg">
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/streak-light.svg">
-<img src="https://raw.githubusercontent.com/sharadverma638/sharadverma638/main/assets/stats/streak-light.svg" width="300" />
+<source media="(prefers-color-scheme: dark)" srcset="assets/stats/streak-dark.svg">
+<source media="(prefers-color-scheme: light)" srcset="assets/stats/streak-light.svg">
+<img src="assets/stats/streak-light.svg" width="300" />
 </picture>
 </td>
 </tr>
 </table>
 
 <!--LAST_UPDATED_START-->
-<sub>*Last updated: 28 Nov 2026, 09:48 PM IST*</sub>
+<sub>*Last updated: 28 Nov 2026, 07:33 AM IST*</sub>
 <!--LAST_UPDATED_END-->
 
 ---
@@ -136,11 +136,11 @@ A 3-tier Hospital Management System (React, Node.js/Express, MongoDB) containeri
 <br>
 <!-- WEBSITE -->  
 <picture>
-  <source media="" srcset="https://github.githubassets.com/images/mona-loading-default.gif">
+  <source srcset="https://github.githubassets.com/images/mona-loading-default.gif">
   <img align="left" src="https://github.githubassets.com/images/mona-loading-default.gif" width="55"/>
 </picture>
 <picture>
-  <source media="" srcset="https://github.githubassets.com/images/mona-loading-default.gif">
+  <source srcset="https://github.githubassets.com/images/mona-loading-default.gif">
   <img align="right" src="https://github.githubassets.com/images/mona-loading-default.gif" width="55"/>
 </picture>
 
@@ -152,6 +152,7 @@ A 3-tier Hospital Management System (React, Node.js/Express, MongoDB) containeri
   </a>
   <br>
   <br>
+</p>
 
   ---
 
@@ -159,3 +160,4 @@ A 3-tier Hospital Management System (React, Node.js/Express, MongoDB) containeri
 <p align="center">
   <a href="#"><img src="https://komarev.com/ghpvc/?username=sharadverma638&color=grey&style=flat&base=1000&abbreviated=true&label=Profile+Views:" /></a>
 </p>
+</div>

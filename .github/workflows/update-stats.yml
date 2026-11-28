@@ -2,14 +2,20 @@ name: Update GitHub Stats
 
 on:
   schedule:
-    - cron: '31 7,19 * * *'   # 1:01 PM IST (07:31 UTC) and 1:01 AM IST (19:31 UTC)
-  workflow_dispatch:                # allows manual trigger from Actions tab
+    - cron: '31 7 * * *'      # once a day, 1:01 PM IST (07:31 UTC)
+  workflow_dispatch:          # allows manual trigger from Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
 
 jobs:
   update-stats:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 10
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
@@ -17,35 +23,52 @@ jobs:
       - name: Create stats folder
         run: mkdir -p assets/stats
 
-      - name: Download stats with retries and error handling
+      # A downloaded card is used ONLY if it is a real card: not empty, an SVG, not an error card,
+      # and it contains a word that only a real card has (third value). Otherwise the old image stays.
+      - name: Download stats (checked, with retries)
         run: |
           TS=$(date +%s)
+          OK=0
           fetch() {
-            url="$1"
-            out="$2"
+            url="$1"; out="$2"; must="$3"
             for i in 1 2 3; do
-              if curl -sf --max-time 20 -H "Cache-Control: no-cache" "$url" -o "$out.tmp" && [ -s "$out.tmp" ]; then
+              if curl -sf --max-time 20 -H "Cache-Control: no-cache" "$url" -o "$out.tmp" \
+                 && [ -s "$out.tmp" ] \
+                 && grep -q "<svg" "$out.tmp" \
+                 && ! grep -qi "something went wrong" "$out.tmp" \
+                 && grep -q -- "$must" "$out.tmp"; then
                 mv "$out.tmp" "$out"
                 echo "OK: $out"
+                OK=$((OK + 1))
                 return 0
               fi
-              echo "Attempt $i failed for $out, retrying in 5s..."
+              echo "Attempt $i failed for $out (no real card received), retrying in 5s..."
               rm -f "$out.tmp"
               sleep 5
             done
-            echo "WARNING: all attempts failed for $out — keeping previous version"
+            echo "WARNING: all attempts failed for $out, keeping the previous version"
             return 1
           }
 
-          fetch "https://github-stats-extended.vercel.app/api?username=sharadverma638&hide_title=true&show_icons=true&include_all_commits=true&theme=github_dark&cache_seconds=1&_ts=$TS" "assets/stats/stats-dark.svg" || true
-          fetch "https://github-stats-extended.vercel.app/api?username=sharadverma638&hide_title=true&show_icons=true&include_all_commits=true&cache_seconds=1&_ts=$TS" "assets/stats/stats-light.svg" || true
-          fetch "https://github-stats-extended.vercel.app/api/top-langs?username=sharadverma638&layout=compact&hide_title=true&theme=github_dark&_ts=$TS" "assets/stats/langs-dark.svg" || true
-          fetch "https://github-stats-extended.vercel.app/api/top-langs?username=sharadverma638&layout=compact&hide_title=true&_ts=$TS" "assets/stats/langs-light.svg" || true
-          fetch "https://streak-stats.demolab.com?user=sharadverma638&theme=github-dark-blue&timezone=IST&date_format=j%20M%5B%20Y%5D&_ts=$TS" "assets/stats/streak-dark.svg" || true
-          fetch "https://streak-stats.demolab.com?user=sharadverma638&theme=transparent&timezone=IST&date_format=j%20M%5B%20Y%5D&_ts=$TS" "assets/stats/streak-light.svg" || true
+          fetch "https://github-stats-extended.vercel.app/api?username=sharadverma638&hide_title=true&show_icons=true&include_all_commits=true&theme=github_dark&cache_seconds=1&_ts=$TS" "assets/stats/stats-dark.svg" "Total Commits" || true
+          fetch "https://github-stats-extended.vercel.app/api?username=sharadverma638&hide_title=true&show_icons=true&include_all_commits=true&cache_seconds=1&_ts=$TS" "assets/stats/stats-light.svg" "Total Commits" || true
+          fetch "https://github-stats-extended.vercel.app/api/top-langs?username=sharadverma638&layout=compact&hide_title=true&theme=github_dark&_ts=$TS" "assets/stats/langs-dark.svg" "%" || true
+          fetch "https://github-stats-extended.vercel.app/api/top-langs?username=sharadverma638&layout=compact&hide_title=true&_ts=$TS" "assets/stats/langs-light.svg" "%" || true
+          fetch "https://streak-stats.demolab.com?user=sharadverma638&theme=github-dark-blue&timezone=IST&date_format=j%20M%5B%20Y%5D&_ts=$TS" "assets/stats/streak-dark.svg" "Current Streak" || true
+          fetch "https://streak-stats.demolab.com?user=sharadverma638&theme=transparent&timezone=IST&date_format=j%20M%5B%20Y%5D&_ts=$TS" "assets/stats/streak-light.svg" "Current Streak" || true
 
-      - name: Update last-updated text in README
+          echo "Good cards received: $OK of 6"
+          if [ "$OK" -eq 0 ]; then
+            echo "NOTE: no real stats card could be downloaded this time. The old images are kept and nothing is committed. The next run tries again."
+          fi
+
+      # The "Last updated" time changes only when at least one image really changed.
+      - name: Update last-updated text in README (only if the stats changed)
         run: |
+          if [ -z "$(git status --porcelain assets/stats)" ]; then
+            echo "Stats are the same as before. README time stays as it is."
+            exit 0
+          fi
           NOW=$(TZ='Asia/Kolkata' date '+%d %b %Y, %I:%M %p IST')
           if grep -q "<!--LAST_UPDATED_START-->" README.md; then
             sed -i "/<!--LAST_UPDATED_START-->/,/<!--LAST_UPDATED_END-->/c\\<!--LAST_UPDATED_START-->\\n<sub>*Last updated: $NOW*<\\/sub>\\n<!--LAST_UPDATED_END-->" README.md
@@ -62,5 +85,8 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Update stats [automated]"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
           fi
