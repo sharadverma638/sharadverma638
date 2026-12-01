@@ -22,6 +22,7 @@ jobs:
 
       # Checks every link and image in the README (portfolio, project repos, badge/typing/view-counter services).
       # 429 = "too many requests" from a service, not a dead link, so it is accepted.
+      # 999 = LinkedIn's way of blocking bots; it answers this for every automated request, so it is accepted.
       # If a real link is dead, this job fails and GitHub emails you.
       - name: Check links
         uses: lycheeverse/lychee-action@v2
@@ -30,7 +31,7 @@ jobs:
             --no-progress
             --max-retries 3
             --timeout 20
-            --accept 200,206,429
+            --accept 200,206,429,999
             --exclude '^mailto:'
             README.md
           fail: true
