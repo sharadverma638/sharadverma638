@@ -1,0 +1,36 @@
+name: Check README Links
+
+on:
+  schedule:
+    - cron: '30 4 * * 1'      # every Monday, 10:00 AM IST (04:30 UTC)
+  workflow_dispatch:          # allows manual trigger from Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-links
+  cancel-in-progress: true
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      # Checks every link and image in the README (portfolio, project repos, badge/typing/view-counter services).
+      # 429 = "too many requests" from a service, not a dead link, so it is accepted.
+      # If a real link is dead, this job fails and GitHub emails you.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --timeout 20
+            --accept 200,206,429
+            --exclude '^mailto:'
+            README.md
+          fail: true
